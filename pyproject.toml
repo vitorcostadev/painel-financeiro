@@ -1,0 +1,41 @@
+[tool.poetry]
+name = "painel-financeiro"
+version = "1.0"
+description = "A simple backend built in Python."
+authors = ["Vitor Costa <73965917+vitorcostadev@users.noreply.github.com>"]
+license = "MIT"
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastapi = {version = ">=0.166.0", extras = ["standard"]}
+python-dotenv = "*"
+sqlalchemy = {version = ">=2.0", extras = ["asyncio"]}
+asyncmy = ">=0.2.18"
+aiosqlite = "*"
+cryptography = "*"
+alembic = "*"
+pwdlib = {version = "*", extras = ["argon2"]}
+pyjwt = {version = "*", extras = ["crypto"]}
+opentelemetry-sdk = "*"
+opentelemetry-instrumentation-fastapi = "*"
+opentelemetry-instrumentation-sqlalchemy = "*"
+pytest = ">=8.0"
+pytest-asyncio = "*"
+httpx = "*"
+pytest-timeout = "*"
+mypy = "^2.4.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+timeout = 30
+
+[tool.mypy]
+explicit_package_bases = true
